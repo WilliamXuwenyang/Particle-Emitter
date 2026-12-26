@@ -1,0 +1,3 @@
+-std=c++17
+--target=x86_64-w64-windows-gnu
+-ID:/raylib/raylib-6.2_win64_mingw-w64/include
