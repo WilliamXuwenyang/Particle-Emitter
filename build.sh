@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 trap fail ERR
 MAIN_FILE="./particle.cpp"
-FLAGS="-lraylib --std=c++17 -o particle"
+FLAGS="-lraylib --std=c++17 -o particle.out"
 
 fail() {
     echo "Failed to build" >&2
