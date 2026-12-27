@@ -20,6 +20,9 @@ int ParticleCount = 0;
 
 int main() {
   InitWindow(Width, Height, "Particle");
+  RenderTexture particleLayer = LoadRenderTexture(Width, Height);
+  Texture background = LoadTexture("background.png");
+  
   SetTargetFPS(60);
   while (!WindowShouldClose()) {
     if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
@@ -51,14 +54,22 @@ int main() {
         ParticleCount--;
       }
     }
+    BeginTextureMode(particleLayer);
+      DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.1f));
+      for (int i = 0; i < ParticleCount; i++) {
+        DrawCircle((int)particles[i].pos.x, (int)particles[i].pos.y, 3,
+                   particles[i].color);
+      }
+    EndTextureMode();
     BeginDrawing();
-    DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(BLACK, 0.1f));
-    for (int i = 0; i < ParticleCount; i++) {
-      DrawCircle((int)particles[i].pos.x, (int)particles[i].pos.y, 3,
-                 particles[i].color);
-    }
+      ClearBackground(BLACK);
+      DrawTexturePro(background,(Rectangle){0,0,(float)background.width,(float)background.height},(Rectangle){0,0,Width,Height},(Vector2){0,0},0,WHITE);
+      DrawTextureRec(particleLayer.texture, (Rectangle){0,0,Width,-Height}, (Vector2){0,0}, WHITE);
     EndDrawing();
   }
+  
+  UnloadTexture(background);
+  UnloadRenderTexture(particleLayer);
   CloseWindow();
   return 0;
 }
